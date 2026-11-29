@@ -13,10 +13,6 @@ return {
     desc = "Minimal code editor crafted for speed and collaboration",
   },
   {
-    repo = "adwaita",
-    desc = "Uniform theme for GTK",
-  },
-  {
     repo = "aerc",
     desc = "A pretty good email client",
   },
