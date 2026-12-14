@@ -1,5 +1,5 @@
 local colorbox = require("@self/components/colorbox")
-local palette = require("@self/data/palette")
+local palette = require("@data/palette")
 
 ---@param color string
 ---@param i integer

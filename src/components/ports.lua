@@ -1,4 +1,4 @@
-local ports = require("@self/data/ports")
+local ports = require("@data/ports")
 
 return maivi.component(function(_, _)
   return h.ul({

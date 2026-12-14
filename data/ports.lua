@@ -83,7 +83,7 @@ return {
   {
     repo = "gnome",
     desc = "Linux desktop environment and uniform design language",
-  }
+  },
   {
     repo = "halloy",
     desc = "Simple and fast IRC client",

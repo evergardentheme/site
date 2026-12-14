@@ -1,6 +1,6 @@
 return {
   {
-    name = "winter",
+    name = "Winter",
     colors = {
       { name = "red", hex = "#f57f82" },
       { name = "orange", hex = "#f7a182" },
@@ -28,8 +28,9 @@ return {
       { name = "crust", hex = "#171c1f" },
     },
   },
+
   {
-    name = "fall",
+    name = "Fall",
     colors = {
       { name = "red", hex = "#f57f82" },
       { name = "orange", hex = "#f7a182" },
@@ -57,8 +58,9 @@ return {
       { name = "crust", hex = "#171c1f" },
     },
   },
+
   {
-    name = "spring",
+    name = "Spring",
     colors = {
       { name = "red", hex = "#f57f82" },
       { name = "orange", hex = "#f7a182" },
@@ -86,8 +88,9 @@ return {
       { name = "crust", hex = "#1c2225" },
     },
   },
+
   {
-    name = "summer",
+    name = "Summer",
     colors = {
       { name = "red", hex = "#c58687" },
       { name = "orange", hex = "#c69883" },
@@ -115,4 +118,5 @@ return {
       { name = "crust", hex = "#e8ded5" },
     },
   },
+
 }

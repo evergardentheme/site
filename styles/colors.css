@@ -24,7 +24,6 @@
   --var-color-winter-base: #1e2528;
   --var-color-winter-mantle: #191e21;
   --var-color-winter-crust: #171c1f;
-
   /* Fall */
   --var-color-fall-red: #f57f82;
   --var-color-fall-orange: #f7a182;
@@ -50,7 +49,6 @@
   --var-color-fall-base: #232a2e;
   --var-color-fall-mantle: #1c2225;
   --var-color-fall-crust: #171c1f;
-
   /* Spring */
   --var-color-spring-red: #f57f82;
   --var-color-spring-orange: #f7a182;
@@ -76,7 +74,6 @@
   --var-color-spring-base: #2b3438;
   --var-color-spring-mantle: #232a2e;
   --var-color-spring-crust: #1c2225;
-
   /* Summer */
   --var-color-summer-red: #c58687;
   --var-color-summer-orange: #c69883;
@@ -102,6 +99,7 @@
   --var-color-summer-base: #f5efe6;
   --var-color-summer-mantle: #f2eae1;
   --var-color-summer-crust: #e8ded5;
+  
 
   --red: var(--var-color-summer-red);
   --orange: var(--var-color-summer-orange);

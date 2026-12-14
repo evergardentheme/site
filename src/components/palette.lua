@@ -1,4 +1,4 @@
-local palette = require("@self/data/palette")
+local palette = require("@data/palette")
 local swatch = require("@self/components/swatch")
 
 return maivi.component(function(_, _)
