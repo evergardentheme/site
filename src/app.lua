@@ -4,12 +4,17 @@ local ports = require("@self/components/ports")
 return maivi.component(function(_, _)
   return h({
     h.main({
-      h.header({
+      h.div({
+        class = "description",
         h.h1("evergarden"),
         h.p({
           [[
           evergarden is a colorscheme inspired by lush forests, enchanted groves, and the
           calm of nature. It was also inspired by the lively art of ]],
+          h.em([[Studio Ghibli]]),
+          [[, ]],
+          h.em([[Gravity Falls]]),
+          [[ and ]],
           h.em([[The Legend of Zelda: The Minish Cap]]),
           [[. It's designed to be easy on the eyes, elegant, and just plain nice to look
           at - whether you're coding, writing, or just staring at your terminal for fun
