@@ -106,26 +106,34 @@ main {
   }
 }
 
-.drawer-toggle {
-  background-color: var(--mantle);
+fieldset#drawer-toggles {
+  border: none;
   z-index: 2;
-  padding: 0 var(--padding);
-  width: min-content;
 
-  label {
-    cursor: pointer;
+  span {
+    label {
+      width: min-content;
+      padding: 0 var(--padding);
+
+      background-color: var(--mantle);
+
+      cursor: pointer;
+    }
   }
 
   input {
     appearance: none;
   }
+}
 
-  &:has(input:checked) {
-    background-color: var(--base);
+#drawer:has(#drawer-content[open="true"]) {
+  span:has(input:checked) label {
+    background-color: color-mix(in oklab, var(--base), var(--mantle) 30%);
   }
 }
 
-section.drawer {
+#drawer-content {
+  display: grid;
   background-color: var(--mantle);
   height: 0;
   width: 100%;
@@ -136,10 +144,23 @@ section.drawer {
     background-color 200ms ease-in,
     height 200ms ease-in;
 
-  #drawer-bar:has(.drawer-toggle input:checked)+& {
+  &[open="true"] {
     height: 80vh;
     background-color: var(--base);
   }
+
+  >section {
+    display: none;
+    padding: 1rem 1rem 2rem;
+  }
+}
+
+#drawer:has(input#ports-toggle:checked) #drawer-tab-ports {
+  display: unset;
+}
+
+#drawer:has(input#styleguide-toggle:checked) #drawer-tab-styleguide {
+  display: unset;
 }
 
 .dim-overlay {
@@ -155,7 +176,7 @@ section.drawer {
   transition: opacity 200ms ease-in;
   opacity: 0;
 
-  #drawer:has(#drawer-bar .drawer-toggle input:checked)+& {
+  #drawer:has(#drawer-content[open="true"])+& {
     opacity: 0.8;
   }
 }
@@ -208,16 +229,13 @@ ul[role="list"].ports {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 
-  gap: 1rem;
-  margin: 1rem 0 2rem;
+  gap: 1rem 1.5rem;
 
   @media (max-width: 800px) {
     grid-template-columns: 1fr;
   }
 
   li.port {
-    padding: 0.2rem 0.5rem;
-
     span {
       h3 {
         margin: 0.2rem 0rem 0.4rem;
@@ -366,6 +384,45 @@ button.colorbox {
 
     &:hover {
       border-color: var(--overlay0);
+    }
+  }
+}
+
+/* style guide ======================================================================== */
+
+section#drawer-tab-styleguide {
+  p {
+    margin: 1rem 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: .8rem 0 1.2rem;
+  }
+
+  h4,
+  h5,
+  h6 {
+    color: var(--subtext0);
+    margin: .5rem 0;
+  }
+}
+
+table {
+  border: 2px solid var(--surface2);
+
+  td {
+    padding: .2rem .5rem;
+  }
+
+  thead {
+    color: var(--subtext0);
+  }
+
+  tbody {
+    tr:nth-child(2n+1) {
+      background-color: var(--surface0);
     }
   }
 }

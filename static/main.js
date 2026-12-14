@@ -1,4 +1,4 @@
-console.log('[main] init');
+console.debug('[main] init');
 
 // clipboard =============================================================================
 
@@ -26,31 +26,55 @@ document.querySelectorAll(".copy").forEach(elem => {
   elem.addEventListener('click', copyhex)
 })
 
-// scroll ================================================================================
+// drawer ================================================================================
 
-const toggleelem = document.querySelector("#ports-toggle");
-const calloutelem = document.querySelector("#ports-callout");
+const drawercontentelem = document.querySelector("#drawer-content");
 
-function toggle(enable) {
-  toggleelem.checked = enable;
-  toggleelem.dispatchEvent(new Event("change"));
+const drawerisopen = () => drawercontentelem.getAttribute("open") == "true";
+
+const toggledrawer = (enable) => {
+  if (enable == undefined) enable = !drawerisopen();
+  console.debug(`[drawer] toggle! (${enable})`)
+
+  drawercontentelem.setAttribute("open", enable);
 }
 
-toggleelem.addEventListener("change", (event) => {
+let currenttoggle = null
+
+document.querySelectorAll("#drawer-toggles input[type=radio]").forEach(elem => {
+  if (elem.checked && currenttoggle == null)
+    currenttoggle = elem
+
+  elem.addEventListener('change', (e) => {
+    currenttoggle = e.target
+  })
+
+  elem.addEventListener('click', (e) => {
+    const drawerswitched = currenttoggle != e.target
+
+    if (drawerswitched) return toggledrawer(true);
+    toggledrawer()
+  })
+})
+
+// ports callout =========================================================================
+
+const calloutelem = document.querySelector("#ports-callout");
+
+document.querySelector("#ports-toggle").addEventListener("change", (event) => {
   if (!event.currentTarget.checked) return;
   sessionStorage.setItem("ports-opened", 1);
   calloutelem.style.opacity = 0;
 })
-
 if (sessionStorage.getItem("ports-opened")) calloutelem.style.opacity = 0;
 
-const drawer = document.querySelector("#ports-drawer");
+// scroll ================================================================================
 
 const updateToggle = (delta) => {
-  if (toggleelem.checked) {
-    if (delta < 0 && drawer.scrollTop === 0) toggle(false);
+  if (drawerisopen()) {
+    if (delta <= 0 && drawercontentelem.scrollTop === 0) toggledrawer(false);
   } else {
-    if (delta > 0 && document.body.scrollTop === document.body.scrollTopMax) toggle(true);
+    if (delta > 0 && document.body.scrollTop === document.body.scrollTopMax) toggledrawer(true);
   }
 };
 
@@ -71,12 +95,12 @@ document.addEventListener("keydown", (event) => {
   switch (event.key) {
     case "PageDown":
     case "ArrowDown":
-      toggle(true);
+      toggledrawer(true);
       break;
 
     case "PageUp":
     case "ArrowUp":
-      if (drawer.scrollTop === 0) toggle(false);
+      if (drawercontentelem.scrollTop === 0) toggledrawer(false);
       break;
   }
 })

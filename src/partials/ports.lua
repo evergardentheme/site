@@ -4,7 +4,8 @@ return maivi.component(function(_, _)
   return h.ul({
     role = "list",
     class = "ports",
-    h(maivi.iter.lst(ports)
+    h(maivi.iter
+      .lst(ports)
       :map(function(_, port)
         return h.li({
           class = "port",

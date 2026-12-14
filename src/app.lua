@@ -1,5 +1,25 @@
-local palette = require("@self/components/palette")
-local ports = require("@self/components/ports")
+local palette = require("@self/partials/palette")
+local ports = require("@self/partials/ports")
+local styleguide = require("@self/partials/styleguide")
+
+local function _drawertoggle(name, checked)
+  local id = name .. "-toggle"
+  local label = name
+
+  return h.span({
+    h.label({
+      noselect = true,
+      ["for"] = id,
+      label,
+    }),
+    h.input({
+      type = "radio",
+      name = "drawertoggle",
+      id = id,
+      checked = checked,
+    }),
+  })
+end
 
 return maivi.component(function(_, _)
   return h({
@@ -57,18 +77,10 @@ by the way, you can try out the colors in your terminal by running: ]]),
       id = "drawer",
       h.div({
         id = "drawer-bar",
-        h.div({
-          class = "drawer-toggle",
-          h.label({
-            noselect = true,
-            ["for"] = "ports-toggle",
-            "ports",
-          }),
-          h.input({
-            type = "checkbox",
-            name = "ports",
-            id = "ports-toggle",
-          }),
+        h.fieldset({
+          id = "drawer-toggles",
+          _drawertoggle("ports", true),
+          _drawertoggle("styleguide"),
         }),
         h.span({
           id = "ports-callout",
@@ -89,10 +101,17 @@ by the way, you can try out the colors in your terminal by running: ]]),
           }),
         }),
       }),
-      h.section({
-        id = "ports-drawer",
-        class = "drawer",
-        ports,
+      h.div({
+        id = "drawer-content",
+        open = false,
+        h.section({
+          id = "drawer-tab-ports",
+          ports,
+        }),
+        h.section({
+          id = "drawer-tab-styleguide",
+          styleguide,
+        }),
       }),
     }),
     h.div({ class = "dim-overlay" }),

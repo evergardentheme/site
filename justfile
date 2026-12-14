@@ -16,6 +16,9 @@ build: (whiskers)
 dev: (whiskers)
   maivi dev
 
+watch:
+  watchexec -w src -w static -r -- just --no-deps dev
+
 [env("MAIVI_LOG", "debug")]
 gen: (whiskers)
   maivi build
